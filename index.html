@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CafeHoppers | Find Your Kind of Corner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="login-page" class="login-page">
+        <div class="login-image">
+            <div class="brand light-brand">c. <span>cafehoppers</span></div>
+            <div class="login-quote">
+                <p class="eyebrow">YOUR CITY, YOUR LITTLE ESCAPE</p>
+                <h1>Find your<br>kind of <em>corner.</em></h1>
+                <p>For slow mornings, deep focus and conversations that run long.</p>
+            </div>
+        </div>
+
+        <div class="login-content">
+            <div class="brand">c. <span>cafehoppers</span></div>
+            <div class="login-form">
+                <p class="eyebrow">THE MUMBAI CAFE EDIT</p>
+                <h2 id="form-title">Welcome back.</h2>
+                <p id="form-description">Sign in and find a space that feels like yours.</p>
+
+                <form id="auth-form">
+                    <div id="name-field" class="form-field hidden">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required minlength="4">
+                    </div>
+
+                    <p id="auth-error" class="error"></p>
+                    <button type="submit" class="button dark-button" id="submit-button">Sign in ↗</button>
+                </form>
+
+                <p class="switch-text">
+                    <span id="switch-label">New around here?</span>
+                    <button type="button" id="switch-button" class="text-button">Create an account</button>
+                </p>
+
+                <div class="or-divider"><span>or</span></div>
+                <button type="button" id="guest-button" class="button outline-button">Explore as a guest</button>
+                <p class="demo-note">Demo only: accounts are not securely authenticated. Use a fictional password, not a real one.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="home-page" class="hidden">
+        <header class="navbar">
+            <a href="#" class="brand">c. <span>cafehoppers</span></a>
+            <nav>
+                <a href="#discover">Discover</a>
+                <a href="#saved">My Little Black Book <span id="saved-count">0</span></a>
+            </nav>
+            <button id="logout-button" class="profile-button" title="Sign out">G</button>
+        </header>
+
+        <section class="hero" id="discover">
+            <div>
+                <p class="eyebrow">YOUR CITY, AT YOUR OWN PACE</p>
+                <h1>Where are you in<br>the mood to <em>be?</em></h1>
+                <p>Not just a place to eat. A place that fits your kind of day.</p>
+            </div>
+            <div class="hero-stamp">
+                <span>THE</span>
+                <strong>MUMBAI<br>CAFE EDIT</strong>
+                <span>VOL. 01</span>
+            </div>
+        </section>
+
+        <main class="content">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE LOCAL LIST</p>
+                    <h2>Find your corner<span class="sage">.</span></h2>
+                </div>
+                <input type="search" id="search" placeholder="Search cafe or neighbourhood..." aria-label="Search cafes">
+            </div>
+
+            <section class="filter-box">
+                <div class="filter-heading">
+                    <div>
+                        <strong>Find by your vibe</strong>
+                        <span>Choose as many as you like</span>
+                    </div>
+                    <button type="button" id="clear-filters" class="text-button">Clear all</button>
+                </div>
+
+                <div class="filter-controls">
+                    <div class="dropdown">
+                        <button type="button" id="dropdown-button" class="dropdown-button" aria-expanded="false">
+                            <span id="dropdown-label">What kind of space are you looking for?</span> ⌄
+                        </button>
+                        <div id="dropdown-menu" class="dropdown-menu hidden">
+                            <label><input type="checkbox" value="pet"> 🐾 Pet-friendly</label>
+                            <label><input type="checkbox" value="work"> ⌘ Work-friendly</label>
+                            <label><input type="checkbox" value="quiet"> ☾ Quiet & reading</label>
+                            <label><input type="checkbox" value="date"> ♡ Date night</label>
+                            <label><input type="checkbox" value="outdoor"> ☼ Outdoor seating</label>
+                            <label><input type="checkbox" value="solo"> ◌ Solo-friendly</label>
+                            <label><input type="checkbox" value="study"> ✎ Study-friendly</label>
+                            <label><input type="checkbox" value="artsy"> ✳ Artsy & aesthetic</label>
+                            <button type="button" id="apply-filters" class="button dark-button">Show my spots</button>
+                        </div>
+                    </div>
+
+                    <select id="area-filter" aria-label="Filter by neighbourhood">
+                        <option value="All">All neighbourhoods</option>
+                        <option value="Bandra">Bandra</option>
+                        <option value="Bandra West">Bandra West</option>
+                        <option value="Khar">Khar</option>
+                        <option value="Andheri">Andheri</option>
+                        <option value="Juhu">Juhu</option>
+                        <option value="Fort">Fort</option>
+                        <option value="Colaba">Colaba</option>
+                    </select>
+
+                    <select id="sort-filter" aria-label="Sort cafes">
+                        <option value="curated">Curated for you</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="low">Price: Low to high</option>
+                        <option value="high">Price: High to low</option>
+                    </select>
+                </div>
+                <div id="active-filters"></div>
+            </section>
+
+            <div class="results-heading">
+                <p id="results-count">A few places to begin</p>
+                <span>CURATED SAMPLE LIST</span>
+            </div>
+
+            <div id="cafe-list" class="cafe-grid"></div>
+            <div id="empty-message" class="empty-message hidden">
+                <h3>No corners found just yet.</h3>
+                <p>Try another search or remove a filter.</p>
+            </div>
+            <p class="disclaimer">Illustrative sample listings, not verified real business recommendations. Prices, images and venue details are examples. Please verify information with a cafe before visiting.</p>
+        </main>
+
+        <section id="saved" class="saved-section">
+            <p class="eyebrow">KEEP THE GOOD ONES CLOSE</p>
+            <h2>My Little Black Book<span class="sage">.</span></h2>
+            <p>Save a spot for a future mood, a slow Sunday, or a plan that hasn't happened yet.</p>
+            <div id="saved-list" class="cafe-grid"></div>
+            <p id="saved-empty">Your saved collection is waiting for its first discovery. Tap a heart on any cafe to save it here.</p>
+        </section>
+
+        <footer>
+            <div class="brand light-brand">c. <span>cafehoppers</span></div>
+            <p>Discover local. Sip slowly. Stay curious.</p>
+            <small>AN INDEPENDENT CAFE DISCOVERY CONCEPT · MUMBAI</small>
+        </footer>
+    </section>
+
+    <div id="cafe-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button type="button" id="close-modal" class="close-modal" aria-label="Close details">×</button>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
